@@ -197,7 +197,7 @@ def get_pion_decay_sed(distance_kpc, p, e_cutoff_GeV, n_target_cm3, quantity_typ
         y_value = sed.to(u.Unit("erg cm-2 s-1")).value
     # Compute the differential flux for the given energy range and distance
     elif quantity_type=="fv":
-        diff_flux = rad_models.flux(energy=energy_range, distance=distance)
+        diff_flux = rad_models.flux(photon_energy=energy_range, distance=distance)
         y_value = (diff_flux*energy_range).to(u.Unit("erg cm-2 s-1 TeV-1")).value
     else:
         raise Exception("Error")
@@ -255,7 +255,7 @@ def get_bremsstrahlung_sed(distance_kpc, p, e_cutoff_GeV, n_medium_cm3, quantity
         sed = rad_models.sed(photon_energy=energy_range, distance=distance)
         y_value = sed.to(u.Unit("erg cm-2 s-1")).value
     elif quantity_type=="fv":
-        diff_flux = rad_models.flux(energy=energy_range, distance=distance)
+        diff_flux = rad_models.flux(photon_energy=energy_range, distance=distance)
         y_value = (diff_flux*energy_range).to(u.Unit("erg cm-2 s-1 TeV-1")).value
     else:
         raise Exception("Error")
@@ -307,7 +307,7 @@ def get_synchrotron_sed(distance_kpc, p, e_cutoff_GeV, B_uGauss, quantity_type):
         sed = rad_models.sed(photon_energy=energy_range, distance=distance)
         y_value = sed.to(u.Unit("erg cm-2 s-1")).value
     elif quantity_type=="fv":
-        diff_flux = rad_models.flux(energy=energy_range, distance=distance)
+        diff_flux = rad_models.flux(photon_energy=energy_range, distance=distance)
         y_value = (diff_flux*energy_range).to(u.Unit("erg cm-2 s-1 TeV-1")).value
     else:
         raise Exception("Error")
@@ -466,7 +466,7 @@ def get_synchrotron_self_compton_sed(distance_kpc, p, e_cutoff_GeV, B_uGauss, qu
         sed_SYN = SYN.sed(photon_energy=spectrum_energy, distance=distance)
         y_value_SYN = sed_SYN.to(u.Unit("erg cm-2 s-1")).value
     elif quantity_type=="fv":
-        diff_flux_SYN = SYN.flux(energy=spectrum_energy, distance=distance)
+        diff_flux_SYN = SYN.flux(photon_energy=spectrum_energy, distance=distance)
         y_value_SYN = (diff_flux_SYN*spectrum_energy).to(u.Unit("erg cm-2 s-1 TeV-1")).value
     else:
         raise Exception("Error")
@@ -573,7 +573,7 @@ def get_Crab_synch_ic_sed(dist, e_cut_tev, b_ugauss, quantity_type):
         sed_SYN = SYN.sed(photon_energy=spectrum_energy, distance=distance)
         y_value_SYN = sed_SYN.to(u.Unit("erg cm-2 s-1")).value
     elif quantity_type=="fv":
-        diff_flux_SYN = SYN.flux(energy=spectrum_energy, distance=distance)
+        diff_flux_SYN = SYN.flux(photon_energy=spectrum_energy, distance=distance)
         y_value_SYN = (diff_flux_SYN*spectrum_energy).to(u.Unit("erg cm-2 s-1 eV-1")).value
     else:
         raise Exception("Error")
