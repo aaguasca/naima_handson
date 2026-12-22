@@ -2052,14 +2052,25 @@ else:
             ls="--"
         )
         ax1_4.scatter(
-            0.265e12 * u.eV, 
-            3.699e36 / u.eV * (0.265e12 * u.eV)**2,
+            1e12 * u.eV, 
+            (3.699e36 / u.eV * (1e12 * u.eV)**2).to("eV"),
             color='k',
             label=t["legend_amp_ref"],
             marker="x",
             zorder=100
         )
-        dnde_at_break = np.interp(0.265e12, spectrum_energy, particle_spectrum.value) * u.Unit("eV-1")
+        # dnde_at_break = np.interp(0.265e12, spectrum_energy, particle_spectrum.value) * u.Unit("eV-1")
+        dnde_at_break = naima.models.ExponentialCutoffBrokenPowerLaw.eval(
+            0.265 * u.TeV, 
+            amplitude=3.699e36 / u.eV, 
+            e_0=1 * u.TeV, 
+            e_break=0.265 * u.TeV, 
+            alpha_1=1.5,
+            alpha_2=3.233,
+            e_cutoff=e_cutoff_TeV * u.TeV, 
+            beta=2.0
+        ).to("eV-1")
+
         ax1_4.scatter(
             0.265e12 * u.eV,
             (dnde_at_break*(0.265e12 * u.eV)**2).to("eV"),
@@ -2068,7 +2079,19 @@ else:
             marker="D",
             zorder=100
         )
-        dnde_at_cutoff = np.interp(e_cutoff_TeV * 1e12, spectrum_energy, particle_spectrum.value) * u.Unit("eV-1")
+
+        # dnde_at_cutoff = np.interp(e_cutoff_TeV * 1e12, spectrum_energy, particle_spectrum.value) * u.Unit("eV-1")
+        dnde_at_cutoff = naima.models.ExponentialCutoffBrokenPowerLaw.eval(
+            e_cutoff_TeV * u.TeV, 
+            amplitude=3.699e36 / u.eV, 
+            e_0=1 * u.TeV, 
+            e_break=0.265 * u.TeV, 
+            alpha_1=1.5,
+            alpha_2=3.233,
+            e_cutoff=e_cutoff_TeV * u.TeV, 
+            beta=2.0
+        ).to("eV-1")
+
         ax1_4.scatter(
             e_cutoff_TeV * 1e12 * u.eV,
             (dnde_at_cutoff*(e_cutoff_TeV * 1e12 * u.eV)**2).to("eV"),
@@ -2092,8 +2115,8 @@ else:
             loc="best"
         )
         ax1_4.add_artist(leg1)
-        # Keep the second legend on ax_3 so it stays also above
-        ax1_4.legend(loc='lower right')
+        # Keep the second legend on ax1 so it stays also above
+        ax1_4.legend(loc='lower left')
     else:
         ax1.legend(
             title=f'{t["legend_distance"]} = {distance_kpc:.2f} kpc,\n'
