@@ -2,13 +2,12 @@ import streamlit as st
 import numpy as np
 import astropy.units as u
 from astropy.io import ascii
-from astropy.constants import c, h
 import naima
 from naima.plot import color_cycle, marker_cycle
 import matplotlib.pyplot as plt
 from matplotlib.ticker import LogLocator, NullFormatter
 import os
-from astropy.constants import c, sigma_sb, k_B, h
+from astropy.constants import c, sigma_sb, h
 
 color_particles = "gray"
 color_pion = "C0"
@@ -141,11 +140,6 @@ def reset_all_parameters():
             st.session_state["e_cutoff_ssc"] = default_ecut
             st.session_state["p_index_ssc"] = default_p
             st.session_state["B_ssc"] = default_B_ssc
-        elif st.session_state.active_tab == "Synchrotron-self Compton":
-            st.session_state["dist_ssc"] = default_dist
-            st.session_state["e_cutoff_ssc"] = default_ecut
-            st.session_state["p_index_ssc"] = default_p
-            st.session_state["B_ssc"] = default_B_ssc
         return
 # --- Functions for the radiative models ---
 @st.cache_data
@@ -171,8 +165,8 @@ def get_pion_decay_sed(distance_kpc, p, e_cutoff_GeV, n_target_cm3, quantity_typ
     -------
     energy_range : np.ndarray
         Energy range in eV.
-    sed : np.ndarray
-        Spectral energy distribution in erg cm^-2 s^-1.
+    y_value : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1.
     wp : float
         Total energy in protons above 1 GeV in erg.
     """
@@ -230,8 +224,8 @@ def get_bremsstrahlung_sed(distance_kpc, p, e_cutoff_GeV, n_medium_cm3, quantity
     -------
     energy_range : np.ndarray
         Energy range in eV.
-    sed : np.ndarray
-        Spectral energy distribution in erg cm^-2 s^-1.
+    y_value : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1.
     we : float
         Total energy in electrons above 1 GeV in erg.
     """
@@ -285,8 +279,8 @@ def get_synchrotron_sed(distance_kpc, p, e_cutoff_GeV, B_uGauss, quantity_type):
     -------
     energy_range : np.ndarray
         Energy range in eV.
-    sed : np.ndarray
-        Spectral energy distribution in erg cm^-2 s^-1.
+    y_value : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1.
     we : float
         Total energy in electrons above 1 GeV in erg.
     """
@@ -328,7 +322,7 @@ def get_inverse_compton_sed(distance_kpc, p, e_cutoff_GeV, photon_field, quantit
         Spectral index of the power-law model.
     e_cutoff_GeV : float
         Cutoff energy in GeV.
-    photon_field : float
+    photon_field : str
         Photon field.
     quantity_type: str
         Either 'sed' or 'fv'.
@@ -337,8 +331,8 @@ def get_inverse_compton_sed(distance_kpc, p, e_cutoff_GeV, photon_field, quantit
     -------
     energy_range : np.ndarray
         Energy range in eV.
-    sed : np.ndarray
-        Spectral energy distribution in erg cm^-2 s^-1.
+    y_value : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1.
     we : float
         Total energy in electrons above 1 GeV in erg.
     """
@@ -411,8 +405,10 @@ def get_synchrotron_self_compton_sed(distance_kpc, p, e_cutoff_GeV, B_uGauss, qu
     -------
     energy_range : np.ndarray
         Energy range in eV.
-    sed : np.ndarray
-        Spectral energy distribution in erg cm^-2 s^-1.
+    y_value_SYN : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1 for synchrotron.
+    y_value_IC : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1 for IC.
     we : float
         Total energy in electrons above 1 GeV in erg.
     """
@@ -500,11 +496,11 @@ def get_Crab_synch_ic_sed(dist, e_cut_tev, b_ugauss, quantity_type):
 
     Parameters
     ----------
-    distance_kpc : float
+    dist : float
         Distance to the source in kpc.
     e_cut_tev : float
         Cutoff energy in TeV.
-    B_uGauss : float
+    b_ugauss : float
         Magnetic field in uG.
     quantity_type: str
         Either 'sed' or 'fv'.
@@ -513,10 +509,10 @@ def get_Crab_synch_ic_sed(dist, e_cut_tev, b_ugauss, quantity_type):
     -------
     energy_range : np.ndarray
         Energy range in eV.
-    sed_syn : np.ndarray
-        Synchrotron component of the spectral energy distribution in erg cm^-2 s^-1.
-    sed_ic : np.ndarray
-        Inverse Compton component of the spectral energy distribution in erg cm^-2 s^-1.
+    y_value_SYN : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1 for synchrotron.
+    y_value_IC : np.ndarray
+        Spectral energy distribution in erg cm^-2 s^-1 or flux density in erg cm^-2 s^-1 TeV^-1 for IC.
     """
     spectrum_energy = np.logspace(-10, 14, 100) * u.eV
 
@@ -557,8 +553,6 @@ def get_Crab_synch_ic_sed(dist, e_cut_tev, b_ugauss, quantity_type):
         ],
     )
 
-    # Compute the Spectral Energy Distributions (SED) for Synchrotron and Inverse Compton
-    spectrum_energy = np.logspace(-10, 14, 100) * u.eV
     # Compute SEDs or flux density for both Synchrotron and Inverse Compton
     if quantity_type=="sed":
         sed_IC = IC.sed(photon_energy=spectrum_energy, distance=distance)
@@ -597,13 +591,13 @@ TRANSLATIONS = {
         "opt_radiative_processes": "Processos radiatius",
         "opt_crab_fit": "Ajust de la Nebulosa del Cranc",
         "powered_by": "amb el suport de",
-        "select_option_yaxis": "Seleccioneu quina quantitat voleu representar en l'eix y.",
+        "select_option_yaxis": "Seleccioneu quina quantitat voleu representar a l'eix y.",
         "select_option_yaxis_error": "Si us plau, seleccioneu una opció",
         "select_option_yaxis_output": "Opció seleccionada:",
 
         # Radiative Processes main view
         "rp_title": "Processos radiatius",
-        "rp_intro": "Selecciona el procés radiatiu per mostrar la distribució espectral d'energia (SED, erg cm$^{-2}$ s$^{-1}$) o densitat de flux ($F_E$, erg cm$^{-2}$ s$^{-1}$ TeV$^{-1}$). També pots seleccionar si vols mostrar la distribució d'energia de les partícules.",
+        "rp_intro": "Selecciona el procés radiatiu per mostrar la distribució espectral d'energia (SED, erg cm$^{-2}$ s$^{-1}$) o la densitat de flux ($F_E$, erg cm$^{-2}$ s$^{-1}$ TeV$^{-1}$). També pots seleccionar si vols mostrar la distribució d'energia de les partícules.",
         "modifying": "Modificant:",
         "processes": {
             "Synchrotron": "Sincrotró",
@@ -729,7 +723,7 @@ TRANSLATIONS = {
         "opt_radiative_processes": "Radiative Processes",
         "opt_crab_fit": "Crab Nebula fit",
         "powered_by": "powered by",
-        "select_option_yaxis": "Select the quantity you want to represent on the y-axis",
+        "select_option_yaxis": "Select the quantity you want to represent on the y-axis.",
         "select_option_yaxis_error": "Please select one option",
         "select_option_yaxis_output": "Your selected option:",
 
@@ -766,9 +760,9 @@ TRANSLATIONS = {
         "mag_field_label": "Magnetic Field, $B$ $\\left(\\rm{µG}\\right)$",
         "mag_field_help": "Magnetic field strength for synchrotron radiation in microgauss (uG).",
         "dens_brem_label": "Medium density, $n_{\\rm medium}$ $\\left(\\rm{cm}^{-3}\\right)$",
-        "dens_brem_help": "Medium number density for Bremsstrahlung in particles per cubic centimeter (cm⁻³).",
+        "dens_brem_help": "Medium number density for Bremsstrahlung in particles per cubic centimetre (cm⁻³).",
         "dens_pion_label": "Target density, $n_{\\rm target}$ $\\left(\\rm{cm}^{-3}\\right)$",
-        "dens_pion_help": "Target number density for proton-proton interactions in particles per cubic centimeter (cm⁻³).",
+        "dens_pion_help": "Target number density for proton-proton interactions in particles per cubic centimetre (cm⁻³).",
         "photon_seed_label": "Photon Seed:",
         "photon_seed_help": "Select the type of photon field for Inverse Compton scattering.",
         "photon_field_names": {
@@ -823,23 +817,23 @@ TRANSLATIONS = {
         "diagram_source": "Source: C. Grupen, Astroparticle Physics, Undergraduate Texts in Physics, Springer (2020), 10.1007/978-3-030-27339-2",
         "image_not_found": "Image not found at {img_path}",
         "caption_sync": "Diagram of electron undergoing synchrotron radiation in a magnetic field.",
-        "caption_ic": "Diagram of an electron scattering off a low-energy photon and transfering energy to it.",
+        "caption_ic": "Diagram of an electron scattering off a low-energy photon and transferring energy to it.",
         "caption_brem": "Diagram of electron undergoing bremsstrahlung on a nucleus.",
         "caption_pion": "Diagram of proton-proton interactions and subsequent neutral pion decay.",
         "ic_seeds_title": "Description of the available photon seeds",
         "ic_seeds_body": (
-            "- CMB: Simulate the cosmic microwave background, i.e., isotropic photons with $T=2.72~\\rm K$ and photon energy density $U_{\\rm ph}=0.261~\\rm eV/cm^{3}$.\n\n"
-            "- FIR: Simulate the far-infrared dust emission, i.e., isotropic photons with $T=30~\\rm K$ and photon energy density $U_{\\rm ph}=0.5~\\rm eV/cm^{3}$.\n\n"
-            "- NIR: Simulate the near-infrared stellar emission, i.e., isotropic photons with $T=3,000~\\rm K$ and photon energy density $U_{\\rm ph}=1~\\rm eV/cm^{3}$.\n\n"
-            "- Hot star: Simulate the photons from a hot star (O-B) next to a compact object in a binary system. Specific details: photons with $T=30,000~\\rm K$ and photon energy density at $5000~R_\\odot$, i.e., $U_{\\rm ph}=6.1\\times 10^{-3}~\\rm erg/cm^{3}$ $\\left(=3.81\\times 10^{9}~\\rm eV/cm^{3}\\right)$."
+            "- CMB: Simulates the cosmic microwave background, i.e., isotropic photons with $T=2.72~\\rm K$ and photon energy density $U_{\\rm ph}=0.261~\\rm eV/cm^{3}$.\n\n"
+            "- FIR: Simulates the far-infrared dust emission, i.e., isotropic photons with $T=30~\\rm K$ and photon energy density $U_{\\rm ph}=0.5~\\rm eV/cm^{3}$.\n\n"
+            "- NIR: Simulates the near-infrared stellar emission, i.e., isotropic photons with $T=3,000~\\rm K$ and photon energy density $U_{\\rm ph}=1~\\rm eV/cm^{3}$.\n\n"
+            "- Hot star: Simulates the photons from a hot star (O-B) next to a compact object in a binary system. Specific details: photons with $T=30,000~\\rm K$ and photon energy density at $5000~R_\\odot$, i.e., $U_{\\rm ph}=6.1\\times 10^{-3}~\\rm erg/cm^{3}$ $\\left(=3.81\\times 10^{9}~\\rm eV/cm^{3}\\right)$."
         ),
         "brem_info": "Naima considers a fully ionised medium with solar abundances. Electron-ion bremsstrahlung is the only process that is considered above $10~\\rm MeV$.",
         "pion_densities_title": "Typical number densities in astrophysical sources",
         "pion_densities_body": (
             "For reference, below you can find some typical number densities in astrophysical sources (from Metzger et al. 2016, MNRAS, 457, 1786):\n\n"
-            "- Intergalactic medium : $n$ ~ $10^{-5}$&ndash;$10^{-4}~\\rm{cm}^{-3}$\n\n"
-            "- Supernova (SN) remnants : $n$ ~ $1~\\rm{cm}^{-3}$\n\n"
-            "- Interplanetary medium : $n$ ~ $1$&ndash;$10~\\rm{cm}^{-3}$\n\n"
+            "- Intergalactic medium: $n$ ~ $10^{-5}$&ndash;$10^{-4}~\\rm{cm}^{-3}$\n\n"
+            "- Supernova (SN) remnants: $n$ ~ $1~\\rm{cm}^{-3}$\n\n"
+            "- Interplanetary medium: $n$ ~ $1$&ndash;$10~\\rm{cm}^{-3}$\n\n"
             "- SNR-cloud interactions: $n$ ~ $10$&ndash;$10^{3}~\\rm{cm}^{-3}$\n\n"
             "- Regions in which there are massive young stellar objects: $n$ ~ $10^{3}$&ndash;$10^{6}~\\rm{cm}^{-3}$ (from Bosch-Ramon et al. 2010, A&A, 511, A8)\n\n"
             "- Type IIn SNe: $n$ ~ $10^{6}$&ndash;$10^{10}~\\rm{cm}^{-3}$\n\n"
@@ -848,8 +842,8 @@ TRANSLATIONS = {
 
         # Crab Nebula fit view
         "crab_title": "Crab Nebula Multiwavelength fit",
-        "crab_intro": "Let's try to fit by hand the Crab Nebula spectrum across the electromagnetic spectrum using a Self-Synchrotron Compton model. Can you obtain a good fit?",
-        "crab_info": "The Inverse Compton model includes CMB, FIR, NIR, and Self-Synchrotron Compton (SSC) seed fields.",
+        "crab_intro": "Let's try to fit by hand the Crab Nebula spectrum across the electromagnetic spectrum using a Synchrotron self-Compton model. Can you obtain a good fit?",
+        "crab_info": "The Inverse Compton model includes CMB, FIR, NIR, and Synchrotron self-Compton (SSC) seed fields.",
         "crab_data_not_found": "Crab Nebula data file not found. Please check the file path.",
     },
 }
@@ -859,8 +853,8 @@ st.set_page_config(page_title=TRANSLATIONS[st.session_state.lang]["page_title"],
 # --- General Sidebar Structure ---
 
 # URL oficial del logo de la UB (puedes usar esta o una ruta local "logo_ub.png")
-logo_ub_url = "https://upload.wikimedia.org/wikipedia/commons/e/e6/Logo_Universitat_de_Barcelona.png"
-logo_ub_url = "https://www.iqtc.ub.edu/wp-content/themes/css-grid/img/logo_ub.png"
+# logo_ub_url = "https://upload.wikimedia.org/wikipedia/commons/e/e6/Logo_Universitat_de_Barcelona.png"
+# logo_ub_url = "https://www.iqtc.ub.edu/wp-content/themes/css-grid/img/logo_ub.png"
 logo_ub_url = "https://www.ub.edu/portal/documents/6298690/7342921/Logo+Petit.png/c61f1b2f-ca0e-f78f-5f63-a43ffe93ce1f?t=1580137823945"
 
 col1, col2, col3 = st.sidebar.columns([0.1, 1, 0.1])
@@ -1101,7 +1095,7 @@ if tab_selection == "Radiative Processes":
         ax_2.xaxis.set_minor_formatter(NullFormatter())
 
         if bool_show_particle_dist:
-            if map_yaxis_type[y_axis_type]=="sed":
+            if yaxis_quantity=="sed":
                 ax.set_ylabel("$E^2$ d$\\phi$/d$E$ (erg cm$^{-2}$ s$^{-1}$)", color=color_sync)
             else:
                 ax.set_ylabel("$E$ d$\\phi$/d$E$ (erg cm$^{-2}$ s$^{-1}$ TeV$^{-1}$)", color=color_sync)
