@@ -628,6 +628,7 @@ TRANSLATIONS = {
         "distance_help": "Distància fins a la font emissora en kiloparsecs (kpc).",
         "p_index_label": "Índex espectral, $p$",
         "p_index_help": "Índex espectral de la distribució d'energia de les partícules.",
+        "ecutoff_label": "E_{\\rm tall}",
         "ecut_gev_help": "Energia de tall de la distribució d'energia de les partícules (energia màxima de les partícules relativistes) en gigaelectronvolts (GeV).",
         "ecut_tev_help": "Energia de tall de la distribució d'energia de les partícules (energia màxima de les partícules relativistes) en teraelectronvolts (TeV).",
         "mag_field_label": "Camp magnètic, $B$ $\\left(\\rm{µG}\\right)$",
@@ -759,6 +760,7 @@ TRANSLATIONS = {
         "distance_help": "Distance to the emitting source in kiloparsecs (kpc).",
         "p_index_label": "Spectral Index, $p$",
         "p_index_help": "Spectral index of the particle energy distribution.",
+        "ecutoff_label": "E_{\\rm cutoff}",
         "ecut_gev_help": "Cutoff energy of the particle energy distribution (maximum energy of the relativistic particles) in gigaelectronvolts (GeV).",
         "ecut_tev_help": "Cutoff energy of the particle energy distribution (maximum energy of the relativistic particles) in teraelectronvolts (TeV).",
         "mag_field_label": "Magnetic Field, $B$ $\\left(\\rm{µG}\\right)$",
@@ -1019,7 +1021,8 @@ if tab_selection == "Radiative Processes":
         # Cutoff
         ecut_values_GeV, ini_ecut_values_GeV = e_cutoff_axis_GeV()
         e_cutoff_GeV = st.sidebar.select_slider(
-            "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            # "$E_{\\rm cutoff}~(\\rm{GeV})$"
+            f"${t['ecutoff_label']}$ $(\\rm{{GeV}})$",
             options=ecut_values_GeV,
             value=ini_ecut_values_GeV,
             format_func=lambda x: f"{x:.0f}",
@@ -1066,7 +1069,8 @@ if tab_selection == "Radiative Processes":
         fig, ax = plt.subplots(figsize=(9, 5))
         ax.loglog(e_v, s_v, color=color_sync, lw=2, label=f"$d = {distance_kpc:.2f}$ kpc,\n"+\
             f"$p = {p_index:.1f}$,\n"+\
-            f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
+            # f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
+            f"${t['ecutoff_label']} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
             f"$B = {B_uGauss:1.1f}$ µG"
         )
         ax.set_title(t["title_we"].format(val=we))
@@ -1207,7 +1211,8 @@ if tab_selection == "Radiative Processes":
         # Cutoff
         ecut_values_GeV, ini_ecut_values_GeV = e_cutoff_axis_GeV()
         e_cutoff_GeV = st.sidebar.select_slider(
-            "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            # "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            f"${t['ecutoff_label']}$ $(\\rm{{GeV}})$",
             options=ecut_values_GeV,
             value=ini_ecut_values_GeV,
             format_func=lambda x: f"{x:.0f}",
@@ -1253,7 +1258,7 @@ if tab_selection == "Radiative Processes":
         fig2, ax2 = plt.subplots(figsize=(9, 5))
         ax2.loglog(e_v2, s_v2, color=color_ic, lw=2, 
             label=f"$d = {distance_kpc:.2f}$ kpc,\n"+\
-            f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
+            f"${t['ecutoff_label']} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
             f'{t["legend_photon_seed"]} = {t["photon_field_names"][photon_field]}{additional_label}'
         )
 
@@ -1374,7 +1379,8 @@ if tab_selection == "Radiative Processes":
         # Cutoff
         ecut_values_GeV, ini_ecut_values_GeV = e_cutoff_axis_GeV()
         e_cutoff_GeV = st.sidebar.select_slider(
-            "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            # "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            f"${t['ecutoff_label']}$ $(\\rm{{GeV}})$",
             options=ecut_values_GeV,
             value=ini_ecut_values_GeV,
             format_func=lambda x: f"{x:.0f}",
@@ -1505,7 +1511,7 @@ if tab_selection == "Radiative Processes":
                 h1, l1,
                 title=f"$d = {distance_kpc:.2f}$ kpc,\n"
                 f"$p = {p_index:.1f}$,\n"
-                f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"
+                f"${t['ecutoff_label']} = {e_cutoff_GeV:.0f}$ GeV,\n"
                 f"$B = {B_uGauss:.1f}$ µG",
                 loc="upper left"
             )
@@ -1521,7 +1527,7 @@ if tab_selection == "Radiative Processes":
             ax3.legend(
                 title=f"$d = {distance_kpc:.2f}$ kpc,\n"
                 f"$p = {p_index:.1f}$,\n"
-                f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"
+                f"${t['ecutoff_label']} = {e_cutoff_GeV:.0f}$ GeV,\n"
                 f"$B = {B_uGauss:.1f}$ µG",
                 loc="best"
             )
@@ -1558,7 +1564,8 @@ if tab_selection == "Radiative Processes":
         # Cutoff
         ecut_values_GeV, ini_ecut_values_GeV = e_cutoff_axis_GeV()
         e_cutoff_GeV = st.sidebar.select_slider(
-            "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            # "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            f"${t['ecutoff_label']}$ $(\\rm{{GeV}})$",
             options=ecut_values_GeV,
             value=ini_ecut_values_GeV,
             format_func=lambda x: f"{x:.0f}",
@@ -1603,7 +1610,7 @@ if tab_selection == "Radiative Processes":
         fig4, ax4 = plt.subplots(figsize=(9, 5))
         ax4.loglog(e_v4, s_v4, color=color_brem, lw=2, label=f"$d = {distance_kpc:.2f}$ kpc,\n"+\
             f"$p = {p_index:.1f}$,\n"+\
-            f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
+            f"${t['ecutoff_label']} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
             f"$n_{{\\rm medium}} = {n_medium_cm3:.1e}$ cm$^{{-3}}$"
         )
 
@@ -1722,7 +1729,8 @@ if tab_selection == "Radiative Processes":
         # Cutoff
         ecut_values_GeV, ini_ecut_values_GeV = e_cutoff_axis_GeV()
         e_cutoff_GeV = st.sidebar.select_slider(
-            "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            # "$E_{\\rm cutoff}~(\\rm{GeV})$", 
+            f"${t['ecutoff_label']}$ $(\\rm{{GeV}})$",
             options=ecut_values_GeV,
             value=ini_ecut_values_GeV,
             format_func=lambda x: f"{x:.0f}",
@@ -1771,7 +1779,7 @@ if tab_selection == "Radiative Processes":
         ax5.loglog(e_v5, s_v5, color=color_pion, lw=2, 
             label=f"$d = {distance_kpc:.2f}$ kpc,\n"+\
             f"$p = {p_index:.1f}$,\n"+\
-            f"$E_{{\\rm cutoff}} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
+            f"${t['ecutoff_label']} = {e_cutoff_GeV:.0f}$ GeV,\n"+\
             f"$n_{{\\rm target}} = {n_target_cm3:.1e}$ cm$^{{-3}}$"
         )
 
@@ -1880,7 +1888,8 @@ else:
     # Cutoff
     ecut_values_TeV, ini_ecut_values_TeV = e_cutoff_axis_TeV()
     e_cutoff_TeV = st.sidebar.select_slider(
-        "$E_{\\rm cutoff}~(\\rm{TeV})$", 
+        # "$E_{\\rm cutoff}~(\\rm{TeV})$", 
+        f"${t['ecutoff_label']}$ $(\\rm{{TeV}})$",
         options=ecut_values_TeV,
         value=ini_ecut_values_TeV,
         format_func=lambda x: f"{x:.0f}",
@@ -2043,8 +2052,8 @@ else:
             ls="--"
         )
         ax1_4.scatter(
-            1e12 * u.eV, 
-            3.699e36 / u.eV * (1e12 * u.eV)**2,
+            0.265e12 * u.eV, 
+            3.699e36 / u.eV * (0.265e12 * u.eV)**2,
             color='k',
             label=t["legend_amp_ref"],
             marker="x",
@@ -2078,7 +2087,7 @@ else:
         leg1 = ax1_4.legend(
             h1, l1,
             title=f'{t["legend_distance"]} = {distance_kpc:.2f} kpc,\n'
-            f"$E_{{\\rm cutoff}} = {e_cutoff_TeV:.0f}$ TeV,\n"
+            f"${t['ecutoff_label']} = {e_cutoff_TeV:.0f}$ TeV,\n"
             f"$B = {B_uGauss:.1f}$ µG",
             loc="best"
         )
@@ -2088,7 +2097,7 @@ else:
     else:
         ax1.legend(
             title=f'{t["legend_distance"]} = {distance_kpc:.2f} kpc,\n'
-            f"$E_{{\\rm cutoff}} = {e_cutoff_TeV:.0f}$ TeV,\n"
+            f"${t['ecutoff_label']} = {e_cutoff_TeV:.0f}$ TeV,\n"
             f"$B = {B_uGauss:.1f}$ µG",
             loc="best"
         )
