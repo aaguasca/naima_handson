@@ -592,7 +592,7 @@ TRANSLATIONS = {
         "opt_crab_fit": "Ajust de la Nebulosa del Cranc",
         "powered_by": "amb el suport de",
         "select_option_yaxis": "Seleccioneu quina quantitat voleu representar a l'eix y.",
-        "select_option_yaxis_error": "Si us plau, seleccioneu una opció",
+        "select_option_yaxis_error": "Si us plau, seleccioneu una opció (SED o $F_E$) del botó segmentat!",
         "select_option_yaxis_output": "Opció seleccionada:",
 
         # Radiative Processes main view
@@ -724,7 +724,7 @@ TRANSLATIONS = {
         "opt_crab_fit": "Crab Nebula fit",
         "powered_by": "powered by",
         "select_option_yaxis": "Select the quantity you want to represent on the y-axis.",
-        "select_option_yaxis_error": "Please select one option",
+        "select_option_yaxis_error": "Please select one option (SED or $F_E$) from the segmented control",
         "select_option_yaxis_output": "Your selected option:",
 
         # Radiative Processes main view
@@ -1052,6 +1052,7 @@ if tab_selection == "Radiative Processes":
 
         yaxis_quantity = map_yaxis_type.get(y_axis_type,None)
         if yaxis_quantity==None:
+            st.markdown(t["select_option_yaxis_error"])
             raise Exception(t["select_option_yaxis_error"])
         
         st.markdown(f"{t['select_option_yaxis_output']} {y_axis_type}.")
@@ -1241,6 +1242,7 @@ if tab_selection == "Radiative Processes":
 
         yaxis_quantity = map_yaxis_type.get(y_axis_type,None)
         if yaxis_quantity==None:
+            st.markdown(t["select_option_yaxis_error"])
             raise Exception(t["select_option_yaxis_error"])
         
         st.markdown(f"{t['select_option_yaxis_output']} {y_axis_type}.")
@@ -1410,6 +1412,7 @@ if tab_selection == "Radiative Processes":
 
         yaxis_quantity = map_yaxis_type.get(y_axis_type,None)
         if yaxis_quantity==None:
+            st.markdown(t["select_option_yaxis_error"])
             raise Exception(t["select_option_yaxis_error"])
         
         st.markdown(f"{t['select_option_yaxis_output']} {y_axis_type}.")
@@ -1593,6 +1596,7 @@ if tab_selection == "Radiative Processes":
 
         yaxis_quantity = map_yaxis_type.get(y_axis_type,None)
         if yaxis_quantity==None:
+            st.markdown(t["select_option_yaxis_error"])
             raise Exception(t["select_option_yaxis_error"])
         
         st.markdown(f"{t['select_option_yaxis_output']} {y_axis_type}.")
@@ -1760,6 +1764,7 @@ if tab_selection == "Radiative Processes":
 
         yaxis_quantity = map_yaxis_type.get(y_axis_type,None)
         if yaxis_quantity==None:
+            st.markdown(t["select_option_yaxis_error"])
             raise Exception(t["select_option_yaxis_error"])
         
         st.markdown(f"{t['select_option_yaxis_output']} {y_axis_type}.")
@@ -1911,6 +1916,7 @@ else:
 
     yaxis_quantity = map_yaxis_type.get(y_axis_type,None)
     if yaxis_quantity==None:
+        st.markdown(t["select_option_yaxis_error"])
         raise Exception(t["select_option_yaxis_error"])
     
     st.markdown(f"{t['select_option_yaxis_output']} {y_axis_type}.")
