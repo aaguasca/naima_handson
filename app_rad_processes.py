@@ -658,7 +658,7 @@ TRANSLATIONS = {
         ),
         "fixed_crab": (
             "Distribució d'energia dels electrons relativistes:\n"
-            "- Model: llei de potències trencada\n"
+            "- Model: llei de potències trencada amb tall exponencial\n"
             "- Amplitud: $3.699 \\times 10^{36}$ electrons $\\rm{eV}^{-1}$ @ $1~\\rm{TeV}$\n"
             "- Energia de trencament: $0.265~\\rm{TeV}$\n"
             "- Índex espectral abans del trencament: $1.5$\n"
@@ -790,7 +790,7 @@ TRANSLATIONS = {
         ),
         "fixed_crab": (
             "Energy distribution of the relativistic electrons:\n"
-            "- Model: Broken power law\n"
+            "- Model: Broken power law with exponential cutoff\n"
             "- Amplitude: $3.699 \\times 10^{36}$ electrons $\\rm{eV}^{-1}$ @ $1~\\rm{TeV}$\n"
             "- Energy break: $0.265~\\rm{TeV}$\n"
             "- Spectral index before the break: $1.5$\n"
